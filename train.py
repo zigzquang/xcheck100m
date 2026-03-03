@@ -1,10 +1,4 @@
-"""
-train.py — Compare baseline vs split on TinyStories
-  python train.py --model both --hours 1.0
-  python train.py --model split --hours 1.0 --resume out/split_final.pt
 
-Requires: pip install torch datasets tiktoken
-"""
 import os, time, json, argparse, math
 import torch, torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
@@ -332,14 +326,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-```
-
-Key changes from the previous version:
-
-**Dual loss** — in phase 2, the forward returns four values: logits, combined loss, stage1 loss, stage2 loss. The combined loss is `loss_s2 + alpha * loss_s1` where alpha defaults to 0.5. The training log shows all three so you can watch stage 1 stay anchored while stage 2 improves on top.
-
-**Resume** — `--resume out/split_ckpt.pt` reloads model, optimizer, step count, and phase. The LR schedule picks up where it left off.
-
-**Logging** — in phase 2 you'll see lines like:
-```
-s  1200 | L=3.8541 (s1=4.1230 s2=3.5852) | lr=2.9e-04 | 55k t/s | 35.2m ph=2 T=0.943
