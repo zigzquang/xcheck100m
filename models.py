@@ -1,9 +1,4 @@
-"""
-Models:
-  1. BaselineTransformer  — ~124M param causal LM
-  2. SplitTransformer     — 50M causal → vocab softmax → 50M bidirectional
-                            with dual loss in phase 2
-"""
+
 import math, torch, torch.nn as nn, torch.nn.functional as F
 
 
@@ -182,3 +177,4 @@ class SplitTransformer(nn.Module):
 
     def param_count(self):
         return sum(p.numel() for p in self.parameters())
+
